@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Контрольная по физике</title>
+<style>
+:root{--bg:#f3f6fb;--surface:#ffffff;--ink:#16213e;--muted:#5b6782;--line:#d5dcea;--accent:#2b4fc0;--accent-soft:#e6ecfb;--ok:#157a43;--ok-soft:#e1f4e8;--bad:#b42318;--bad-soft:#fde7e5;--warn:#9a6400;--warn-soft:#fff3d6;--sel:#2b4fc0;--sel-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1f1f;--surface:#132b2b;--ink:#e6f4f1;--muted:#9fc0ba;--line:#2a4a48;--accent:#3cc5ad;--accent-soft:#183c38;--ok:#4ad98b;--ok-soft:#173a2a;--bad:#ff8a80;--bad-soft:#3d1f1d;--warn:#ffc65c;--warn-soft:#3a3018;--sel:#3cc5ad;--sel-ink:#06201c}}
+:root[data-theme="dark"]{--bg:#0c1f1f;--surface:#132b2b;--ink:#e6f4f1;--muted:#9fc0ba;--line:#2a4a48;--accent:#3cc5ad;--accent-soft:#183c38;--ok:#4ad98b;--ok-soft:#173a2a;--bad:#ff8a80;--bad-soft:#3d1f1d;--warn:#ffc65c;--warn-soft:#3a3018;--sel:#3cc5ad;--sel-ink:#06201c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+h1{font-size:1.45rem;line-height:1.25;margin:4px 0 6px}
+h2{font-size:1.15rem;margin:0 0 10px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+label.f{display:block;font-weight:600;margin:12px 0 6px}
+input[type=text],input[type=password],select,textarea{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;padding:13px 20px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;min-height:50px;touch-action:manipulation}
+:root[data-theme="dark"] .btn:not(.ghost){color:#06201c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#06201c}}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--sel-ink)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.15rem;padding:6px 12px;border-radius:10px;background:var(--accent-soft)}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.leaves{font-weight:800;font-size:.9rem;padding:6px 10px;border-radius:10px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}.leaves.bad{background:var(--bad-soft);color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:8px}
+.grid button{font:inherit;font-weight:700;font-size:.9rem;padding:7px 0;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.grid button.done{background:var(--accent-soft);border-color:var(--accent)}
+.grid button.cur{outline:3px solid var(--accent);outline-offset:1px}
+.qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.qnum{font-weight:800;color:var(--accent)}
+.topic{font-size:.85rem;color:var(--muted)}
+.qtext{font-size:1.2rem;line-height:1.6;margin:10px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;font-size:1.1rem;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:56px}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--accent-soft);color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--sel);background:var(--accent-soft)}
+.opt[aria-pressed="true"] .k{background:var(--sel);color:var(--sel-ink)}
+sup{font-size:.72em;line-height:0;position:relative;top:-.5em;vertical-align:baseline}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.big{font-size:2.4rem;font-weight:800;line-height:1.1}
+.status{padding:12px 14px;border-radius:12px;margin:10px 0;font-weight:600}
+.status.ok{background:var(--ok-soft);color:var(--ok)}
+.status.bad{background:var(--bad-soft);color:var(--bad)}
+.status.warn{background:var(--warn-soft);color:var(--warn)}
+table.res{border-collapse:collapse;width:100%;font-size:.95rem}
+table.res th,table.res td{border:1.5px solid var(--line);padding:7px 9px;text-align:center}
+table.res td:nth-child(2){text-align:left}
+.tw{overflow-x:auto}
+.y{color:var(--ok);font-weight:800}.n{color:var(--bad);font-weight:800}
+ol.steps{padding-left:1.2em;line-height:1.7}
+.hidden{display:none!important}
+.small{font-size:.9rem}
+.foot{text-align:center;margin-top:18px}
+.linkbtn{font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:8px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(5,1fr)}.qtext{font-size:1.1rem}h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px">
+    <div class="seg" id="langSw"><button data-l="ru">RU</button><button data-l="kz">KZ</button></div>
+    <div class="seg" id="themeSw"><button data-t="light">☀</button><button data-t="dark">☾</button></div>
+  </div>
+
+  <!-- старт -->
+  <section id="vStart">
+    <div class="card">
+      <div class="eyebrow" data-i="eyebrow"></div>
+      <h1 data-i="title"></h1>
+      <p class="muted" data-i="intro" style="white-space:pre-line"></p>
+      <label class="f" for="fName" data-i="lName"></label><input type="text" id="fName" autocomplete="name">
+      <label class="f" for="fGroup" data-i="lGroup"></label><input type="text" id="fGroup">
+      <label class="f" for="fVar" data-i="lVar"></label>
+      <select id="fVar"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="rnd">rnd</option></select>
+      <div class="status warn hidden" id="startMsg"></div>
+      <button class="btn wide" id="bStart" style="margin-top:16px" data-i="start"></button>
+    </div>
+    <div class="card"><h2 data-i="rulesH"></h2><ol class="steps" id="rules"></ol></div>
+    <div class="foot"><button class="linkbtn" id="bTeacher" data-i="teacher"></button></div>
+  </section>
+
+  <!-- тест -->
+  <section id="vTest" class="hidden">
+    <div class="top">
+      <div class="row" style="justify-content:space-between">
+        <div class="small"><b id="tWho"></b> · <span id="tVar"></span></div>
+        <div class="row" style="gap:8px"><div class="leaves" id="tLeaves"></div><div class="timer" id="tTimer">45:00</div></div>
+      </div>
+      <div class="grid" id="tGrid"></div>
+    </div>
+    <div class="card">
+      <div class="qhead"><span class="qnum" id="qNum"></span><span class="topic" id="qTopic"></span></div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="nav"><button class="btn ghost" id="bPrev" data-i="prev"></button><button class="btn" id="bNext" data-i="next"></button></div>
+    </div>
+    <div class="status bad hidden" id="leaveWarn"></div>
+    <div class="status warn hidden" id="finWarn"></div>
+    <button class="btn wide ghost" id="bFinish" data-i="finish"></button>
+  </section>
+
+  <!-- результат -->
+  <section id="vRes" class="hidden">
+    <div class="card">
+      <div class="eyebrow" data-i="resEyebrow"></div>
+      <h1 id="rName"></h1>
+      <div class="row" style="gap:26px;margin:10px 0">
+        <div><div class="muted small" data-i="score"></div><div class="big" id="rScore"></div></div>
+        <div><div class="muted small" data-i="grade"></div><div class="big" id="rGrade"></div></div>
+        <div><div class="muted small" data-i="timeUsed"></div><div class="big" id="rTime" style="font-size:1.6rem"></div></div>
+      </div>
+      <div class="status" id="rLeaves"></div>
+      <div class="status hidden" id="sendMsg"></div>
+      <div style="display:grid;gap:10px;margin-top:6px">
+        <button class="btn wide" id="bSave">📄 <span data-i="save"></span></button>
+        <button class="btn wide ghost hidden" id="bShare">📤 <span data-i="share"></span></button>
+        <button class="btn wide ghost" id="bCopy">📋 <span data-i="copy"></span></button>
+      </div>
+      <ol class="steps small" id="howSend" style="margin-top:12px"></ol>
+    </div>
+    <div class="card"><h2 data-i="details"></h2><div class="tw"><table class="res" id="rTable"></table></div></div>
+    <div class="card" id="retryCard">
+      <h2 data-i="retryH"></h2>
+      <p class="small muted"><span data-i="retryNote"></span> <b id="rId" style="font-size:1.25rem;letter-spacing:.08em;color:var(--ink)"></b></p>
+      <label class="f" for="uCode" data-i="uLabel"></label>
+      <input type="text" id="uCode" inputmode="numeric" autocomplete="off" maxlength="6" style="font-size:1.3rem;letter-spacing:.2em;text-align:center">
+      <div class="status hidden" id="uMsg"></div>
+      <button class="btn wide" id="bUcode" style="margin-top:12px" data-i="uBtn"></button>
+    </div>
+    <div class="foot"><button class="linkbtn" id="bNew" data-i="newAttempt"></button></div>
+  </section>
+
+  <!-- преподаватель -->
+  <section id="vTeach" class="hidden">
+    <div class="card">
+      <h2 data-i="teacher"></h2>
+      <div id="tLogin"><label class="f" for="tPass" data-i="pass"></label><input type="password" id="tPass"><div class="status bad hidden" id="tPassMsg"></div><button class="btn" id="bLogin" style="margin-top:12px" data-i="login"></button></div>
+      <div id="tPanel" class="hidden">
+        <p class="small muted" data-i="keyNote"></p>
+        <div class="seg" id="keyVar" style="display:flex;flex-wrap:wrap"></div>
+        <div class="row" style="margin-top:10px"><span class="small muted" id="kvLbl"></span><input type="text" id="kvIn" inputmode="numeric" maxlength="3" style="max-width:130px"><button class="btn ghost" id="bKv" style="min-height:44px;padding:8px 14px"></button></div>
+        <div class="tw" style="margin-top:10px"><table class="res" id="keyTable"></table></div>
+        <h2 style="margin-top:18px" data-i="verifyH"></h2>
+        <p class="small muted" data-i="verifyNote"></p>
+        <label class="f" for="vName" data-i="lName"></label><input type="text" id="vName">
+        <label class="f" for="vGroup" data-i="lGroup"></label><input type="text" id="vGroup">
+        <label class="f" for="vLine" data-i="ansLine"></label><textarea id="vLine" rows="3"></textarea>
+        <button class="btn" id="bVerify" style="margin-top:12px" data-i="verify"></button>
+        <div id="vRes2"></div>
+        <h2 style="margin-top:18px" data-i="genH"></h2>
+        <p class="small muted" data-i="genNote"></p>
+        <label class="f" for="gId" data-i="genLabel"></label><input type="text" id="gId" inputmode="numeric" maxlength="6">
+        <button class="btn" id="bGen" style="margin-top:12px" data-i="genBtn"></button>
+        <div id="gRes"></div>
+        <div id="unlockBox" class="hidden" style="margin-top:16px"><button class="btn ghost" id="bUnlock" data-i="unlock"></button></div>
+      </div>
+      <div class="foot"><button class="linkbtn" id="bBack" data-i="back"></button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ================== настройки ================== */
+const DURATION_MIN=45, NQ=20, TEACHER_PASS='PH-2026', SALT='kr-fz-2026';
+const GSCALE=[[95,'A','4,00',5],[90,'A−','3,67',5],[85,'B+','3,33',4],[80,'B','3,00',4],[75,'B−','2,67',4],[70,'C+','2,33',4],[65,'C','2,00',3],[60,'C−','1,67',3],[55,'D+','1,33',3],[50,'D','1,00',3],[0,'F','0,00',2]];
+const normPass=x=>String(x).trim().toUpperCase().replace(/\s+/g,'').replace(/[‐‑‒–—−_]/g,'-').replace(/[МОАВЕКНРСТХ]/g,c=>'MOABEKHPCTX'['МОАВЕКНРСТХ'.indexOf(c)]);
+const GRADE=p=>{const g=GSCALE.find(x=>p>=x[0]);return{l:g[1],d:g[2],t:g[3]};};
+const TRAD=t=>({5:L('отлично','өте жақсы'),4:L('хорошо','жақсы'),3:L('удовлетворительно','қанағаттанарлық'),2:L('неудовлетворительно','қанағаттанарлықсыз')})[t];
+const gstr=g=>`${g.l} (${g.d}) — ${TRAD(g.t)}`+(g.down?L(` [без снижения было бы ${g.down}; ${g.why.join('; ')}]`,` [төмендетусіз ${g.down} болар еді; ${g.why.join('; ')}]`):'');
+let LANG='ru';try{const s=localStorage.getItem('kr-lang');if(s==='kz'||s==='ru')LANG=s;}catch(e){}
+const L=(r,k)=>LANG==='kz'?k:r;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LET=()=>['А','Б','В','Г'];
+
+/* ================== числа ================== */
+const neg=s=>String(s).replace(/^-/,'−');
+function nv(x){if(Math.abs(x-Math.round(x))<1e-9)return neg(String(Math.round(x)));for(let q=2;q<=1000;q++){const p=Math.round(x*q);if(Math.abs(p/q-x)<1e-9)return(p<0?'−':'')+Math.abs(p)+'/'+q;}return neg(String(Math.round(x*1000)/1000).replace('.',','));}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
+const sup=(b,e)=>`${b}<sup>${e}</sup>`;
+function piF(p,q){const g=gcd(p,q);p/=g;q/=g;if(p===0)return'0';const s=p<0?'−':'';p=Math.abs(p);return s+(p===1?'':p)+'π'+(q===1?'':'/'+q);}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+let R=Math.random;const ri=(a,b)=>a+Math.floor(R()*(b-a+1));const pick=a=>a[Math.floor(R()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const iv=(lo,hi,cl,ch)=>`${cl?'[':'('}${lo===null?'−∞':nv(lo)}; ${hi===null?'+∞':nv(hi)}${ch?']':')'}`;
+
+/* ================== задания ================== */
+const TOP=()=>[L('Механика','Механика'),L('Молекулярная физика и термодинамика','Молекулалық физика және термодинамика'),L('Электростатика и постоянный ток','Электростатика және тұрақты ток'),L('Ток в средах. Магнитное поле','Түрлі ортадағы ток. Магнит өрісі')];
+const Q=(q,a,w)=>({q,a,w});
+// число: 3 значащие цифры, запятая; очень большие/малые — a·10ⁿ
+function fz(x,sg){sg=sg||3;if(!isFinite(x))return'—';if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));
+  if(e>=-3&&e<6){let s=String(Number(x.toPrecision(sg)));if(s.includes('e'))s=String(+x.toFixed(6));return neg(s.replace('.',','));}
+  let m=Number((x/10**e).toPrecision(sg));let ee=e;if(Math.abs(m)>=10){m/=10;ee++;}return neg(String(m).replace('.',','))+'·10'+'<sup>'+neg(String(ee))+'</sup>';}
+const U=(x,u)=>fz(x)+' '+u;
+const QN=(q,a,ws,u)=>{const A=U(a,u),out=[];ws.forEach(w=>{const s=U(w,u);if(w>0&&s!==A&&!out.includes(s))out.push(s);});return Q(q,A,out);};
+const TH=pool=>{const[q,a,w]=pick(pool());return Q(q,a,w);};
+
+/* --- 1. Механика --- */
+function m1(){const x0=ri(-5,10),v0=ri(-4,6),a2=pick([1,2,3,4,5]),t=ri(2,5);const a=2*a2;const f='x = '+[x0?neg(String(x0)):'',v0?(v0>0?(x0?' + ':''):(x0?' − ':'−'))+Math.abs(v0)+'t':'',(x0||v0?' + ':'')+(a2>1?a2:'')+'t<sup>2</sup>'].join('');
+  const v=v0+a*t;return QN(L(`Уравнение движения тела: ${f} (м). Найдите проекцию скорости тела через ${t} с.`,`Дененің қозғалыс теңдеуі: ${f} (м). ${t} с өткеннен кейінгі дене жылдамдығының проекциясын табыңыз.`),v,[v0+a2*t,a*t,x0+v0*t+a2*t*t,v0+a*t*t,v+a,x0+v,Math.abs(v0)+a*t,a2*t],L('м/с','м/с'));}
+function m2(){const v=pick([4,5,6,8,10,12,15,20]),R=pick([2,4,5,10,20,25,40,50]);const a=v*v/R;return QN(L(`Тело движется по окружности радиусом ${R} м с постоянной по модулю скоростью ${v} м/с. Найдите центростремительное ускорение.`,`Дене радиусы ${R} м шеңбер бойымен модулі тұрақты ${v} м/с жылдамдықпен қозғалады. Центрге тартқыш үдеуді табыңыз.`),a,[v/R,v*v*R,v*v/(2*R),2*v/R,a*2],L('м/с²','м/с²'));}
+function m3(){const m=pick([2,4,5,10,20]),mu=pick([0.1,0.2,0.25,0.3]),F=m*10*mu+pick([2,4,5,6,10,15])*m/2;const a=(F-mu*m*10)/m;return QN(L(`На тело массой ${m} кг, лежащее на горизонтальной поверхности, действует горизонтальная сила ${fz(F)} Н. Коэффициент трения μ = ${fz(mu)}. Найдите ускорение тела (g = 10 м/с²).`,`Горизонталь бетте жатқан массасы ${m} кг денеге ${fz(F)} Н горизонталь күш әсер етеді. Үйкеліс коэффициенті μ = ${fz(mu)}. Дененің үдеуін табыңыз (g = 10 м/с²).`),a,[F/m,(F+mu*m*10)/m,F-mu*m*10,(F-mu*m)/m],L('м/с²','м/с²'));}
+function m4(){if(R()<.5){const h=pick([5,10,20,45,80,125]);const v=Math.sqrt(20*h);return QN(L(`Тело свободно падает с высоты ${h} м без начальной скорости. Найдите его скорость у поверхности Земли, используя закон сохранения энергии (g = 10 м/с², сопротивлением воздуха пренебречь).`,`Дене ${h} м биіктіктен бастапқы жылдамдықсыз еркін құлайды. Энергияның сақталу заңын пайдаланып, оның Жер бетіндегі жылдамдығын табыңыз (g = 10 м/с², ауаның кедергісі ескерілмейді).`),v,[20*h,10*h,Math.sqrt(10*h),v*2],L('м/с','м/с'));}
+  const m1_=pick([1,2,3,4,5]),m2_=pick([1,2,3,4,6]),v1=pick([2,3,4,5,6,8,10]);const v=m1_*v1/(m1_+m2_);return QN(L(`Тележка массой ${m1_} кг, движущаяся со скоростью ${v1} м/с, сталкивается с неподвижной тележкой массой ${m2_} кг, и они движутся дальше вместе. Найдите их общую скорость.`,`${v1} м/с жылдамдықпен қозғалған массасы ${m1_} кг арба массасы ${m2_} кг тыныштықтағы арбамен соқтығысып, әрі қарай бірге қозғалады. Олардың ортақ жылдамдығын табыңыз.`),v,[m1_*v1/m2_,v1*(m1_+m2_)/m1_,v1/2,m2_*v1/(m1_+m2_),v1,m1_*v1,v1*m2_/m1_,m1_*v1/(m2_-m1_||7)],L('м/с','м/с'));}
+const MQ=()=>[
+ [L('Первый закон Ньютона: тело движется равномерно и прямолинейно или покоится, если…','Ньютонның бірінші заңы: дене бірқалыпты түзусызықты қозғалады немесе тыныштықта болады, егер…'),L('на него не действуют силы или их равнодействующая равна нулю','оған күштер әсер етпесе немесе олардың тең әсерлі күші нөлге тең болса'),[L('на него действует постоянная сила','оған тұрақты күш әсер етсе'),L('его масса постоянна','оның массасы тұрақты болса'),L('сила трения больше силы тяги','үйкеліс күші тарту күшінен үлкен болса')]],
+ [L('Третий закон Ньютона: силы, с которыми тела действуют друг на друга, …','Ньютонның үшінші заңы: денелердің бір-біріне әсер ететін күштері …'),L('равны по модулю и противоположны по направлению','модулі бойынша тең және бағыттары қарама-қарсы'),[L('равны по модулю и направлены одинаково','модулі тең және бағыттас'),L('пропорциональны массам тел','денелердің массаларына пропорционал'),L('уравновешивают друг друга','бірін-бірі теңгереді')]],
+ [L('Закон всемирного тяготения:','Бүкіләлемдік тартылыс заңы:'),'F = G·m<sub>1</sub>m<sub>2</sub>/r<sup>2</sup>',['F = G·m<sub>1</sub>m<sub>2</sub>/r','F = k·q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>','F = G·m<sub>1</sub>m<sub>2</sub>·r<sup>2</sup>']],
+ [L('Условие равновесия рычага (правило моментов):','Иінтіректің тепе-теңдік шарты (моменттер ережесі):'),'F<sub>1</sub>l<sub>1</sub> = F<sub>2</sub>l<sub>2</sub>',['F<sub>1</sub>/l<sub>1</sub> = F<sub>2</sub>/l<sub>2</sub>','F<sub>1</sub>l<sub>2</sub> = F<sub>2</sub>l<sub>1</sub>','F<sub>1</sub> + F<sub>2</sub> = 0']],
+ [L('Закон сохранения импульса выполняется для…','Импульстің сақталу заңы … үшін орындалады'),L('замкнутой системы тел','денелердің тұйық жүйесі'),[L('любого тела, на которое действует сила','күш әсер ететін кез келген дене'),L('только упругих тел','тек серпімді денелер'),L('только неподвижных тел','тек қозғалмайтын денелер')]],
+ [L('Единица импульса тела в СИ:','СИ жүйесіндегі дене импульсінің бірлігі:'),'кг·м/с',['Н·м','Дж','кг·м/с<sup>2</sup>']],
+];
+const m5=()=>TH(MQ);
+
+/* --- 2. МКТ и термодинамика --- */
+function q1(){const kind=pick(['T','p','V']);
+  if(kind==='T'){const p1=pick([100,120,150,200]),V1=pick([2,3,4,6]),V2=pick([1,1.5,2,3,8,12]);if(V2===V1)return q1();const p2=p1*V1/V2;return QN(L(`Газ изотермически сжимают или расширяют от объёма ${fz(V1)} л до ${fz(V2)} л. Начальное давление ${p1} кПа. Найдите конечное давление.`,`Газды изотермалық түрде ${fz(V1)} л көлемнен ${fz(V2)} л көлемге дейін сығады немесе ұлғайтады. Бастапқы қысымы ${p1} кПа. Соңғы қысымды табыңыз.`),p2,[p1*V2/V1,p1*V1*V2,p1,p1+V1-V2],L('кПа','кПа'));}
+  if(kind==='p'){const V1=pick([2,3,4,5,6]),t1=pick([27,127,-73,7]),T1=t1+273,T2=pick([300,400,500,600,200,350]);if(T2===T1)return q1();const V2=V1*T2/T1;return QN(L(`Газ изобарно нагревают или охлаждают от ${t1} °C до ${T2} К. Начальный объём ${V1} л. Найдите конечный объём.`,`Газды изобаралық түрде ${t1} °C-тан ${T2} К-ге дейін қыздырады немесе салқындатады. Бастапқы көлемі ${V1} л. Соңғы көлемді табыңыз.`),V2,[V1*T1/T2,V1*T2/t1,V1*(T2-273)/T1,V1],L('л','л'));}
+  const p1=pick([100,150,200,300]),T1=pick([200,250,300,400]),T2=pick([300,350,450,500,600]);if(T2===T1)return q1();const p2=p1*T2/T1;return QN(L(`Газ в закрытом сосуде (V = const) нагревают от ${T1} К до ${T2} К. Начальное давление ${p1} кПа. Найдите конечное давление.`,`Жабық ыдыстағы (V = const) газды ${T1} К-нен ${T2} К-ге дейін қыздырады. Бастапқы қысымы ${p1} кПа. Соңғы қысымды табыңыз.`),p2,[p1*T1/T2,p1*(T2-T1)/T1,p1+T2-T1,p1,p1*T2/T1/2,p1*T2/100,p1*(T2+273)/(T1+273)],L('кПа','кПа'));}
+function q2(){const t=pick([27,127,227,327,-73,77]),T=t+273,k=1.38e-23;const E=1.5*k*T;return QN(L(`Найдите среднюю кинетическую энергию поступательного движения молекул газа при температуре ${t} °C (k = 1,38·10<sup>−23</sup> Дж/К).`,`${t} °C температурадағы газ молекулаларының ілгерілемелі қозғалысының орташа кинетикалық энергиясын табыңыз (k = 1,38·10<sup>−23</sup> Дж/К).`),E,[k*T,1.5*k*Math.abs(t),3*k*T,0.5*k*T],L('Дж','Дж'));}
+function q3(){const Qh=pick([200,300,400,500,600,800,1000]),A=pick([100,150,200,250,300]);if(A>=Qh)return q3();const md=pick(['dU','A']);
+  if(md==='dU')return QN(L(`Газу передали количество теплоты ${Qh} Дж, и он совершил работу ${A} Дж. На сколько изменилась его внутренняя энергия?`,`Газға ${Qh} Дж жылу мөлшері берілді, ол ${A} Дж жұмыс атқарды. Оның ішкі энергиясы қаншаға өзгерді?`),Qh-A,[Qh+A,A,Qh,Qh/A,(Qh+A)/2,Qh-2*A],L('Дж','Дж'));
+  const dU=A;return QN(L(`Газу передали количество теплоты ${Qh} Дж, его внутренняя энергия увеличилась на ${dU} Дж. Какую работу совершил газ?`,`Газға ${Qh} Дж жылу мөлшері берілді, оның ішкі энергиясы ${dU} Дж-ға артты. Газ қандай жұмыс атқарды?`),Qh-dU,[Qh+dU,dU,Qh,2*(Qh-dU),(Qh+dU)/2,Qh-2*dU,Qh*dU/100],L('Дж','Дж'));}
+function q4(){const t1=pick([327,427,527,227,727]),t2=pick([27,7,57,127]);const T1=t1+273,T2=t2+273;const e=(T1-T2)/T1*100;return QN(L(`Температура нагревателя идеальной тепловой машины ${t1} °C, холодильника ${t2} °C. Найдите КПД машины.`,`Идеал жылу машинасы қыздырғышының температурасы ${t1} °C, суытқышының температурасы ${t2} °C. Машинаның ПӘК-ін табыңыз.`),e,[(t1-t2)/t1*100,T2/T1*100,(T1-T2)/T2*100,(T1-T2)/T1*50],'%');}
+function q5(){const r=pick([0.2,0.25,0.5,1]),s=0.073;const h=2*s/(1000*10*r*1e-3)*1000;return QN(L(`На какую высоту поднимется вода в капилляре радиусом ${fz(r)} мм? Поверхностное натяжение воды σ = 0,073 Н/м, ρ = 1000 кг/м³, g = 10 м/с².`,`Радиусы ${fz(r)} мм капиллярда су қандай биіктікке көтеріледі? Судың беттік керілуі σ = 0,073 Н/м, ρ = 1000 кг/м³, g = 10 м/с².`),h,[h/2,h*2,h/1000,h*1000],L('мм','мм'));}
+const TQ=()=>[
+ [L('Абсолютный нуль температуры — это…','Температураның абсолют нөлі — бұл…'),'0 К = −273 °C',['0 °C','−100 °C','273 К']],
+ [L('Уравнение Менделеева — Клапейрона:','Менделеев — Клапейрон теңдеуі:'),'pV = (m/M)RT',['pV = (M/m)RT','p = nkT/V','pV/T = R/m']],
+ [L('Изотермический процесс описывается законом…','Изотермалық процесс … заңымен сипатталады'),L('Бойля — Мариотта (pV = const)','Бойль — Мариотт (pV = const)'),[L('Гей-Люссака (V/T = const)','Гей-Люссак (V/T = const)'),L('Шарля (p/T = const)','Шарль (p/T = const)'),L('Кулона','Кулон')]],
+ [L('Первый закон термодинамики:','Термодинамиканың бірінші заңы:'),'Q = ΔU + A',['Q = ΔU − A','ΔU = Q + A + A′','A = Q + ΔU']],
+];
+/* --- 3. Электростатика и постоянный ток --- */
+function e1(){const q1=pick([1,2,3,4,5]),q2=pick([2,4,5,6,8]),r=pick([3,5,10,20,30]);const F=9e9*q1*1e-6*q2*1e-6/(r/100)**2;return QN(L(`Два точечных заряда ${q1} мкКл и ${q2} мкКл находятся в вакууме на расстоянии ${r} см. Найдите силу их взаимодействия (k = 9·10<sup>9</sup> Н·м²/Кл²).`,`Вакуумда ${r} см қашықтықта ${q1} мкКл және ${q2} мкКл екі нүктелік заряд орналасқан. Олардың өзара әсерлесу күшін табыңыз (k = 9·10<sup>9</sup> Н·м²/Кл²).`),F,[9e9*q1*1e-6*q2*1e-6/(r/100),9e9*q1*1e-6*q2*1e-6/r**2,F*1e4,F/2],L('Н','Н'));}
+function e2(){const C=pick([2,4,5,10,20,50]),Uv=pick([10,20,50,100,200]);const W=C*1e-6*Uv*Uv/2;return QN(L(`Конденсатор ёмкостью ${C} мкФ заряжен до напряжения ${Uv} В. Найдите энергию электрического поля конденсатора.`,`Сыйымдылығы ${C} мкФ конденсатор ${Uv} В кернеуге дейін зарядталған. Конденсатордың электр өрісінің энергиясын табыңыз.`),W,[C*1e-6*Uv*Uv,C*1e-6*Uv/2,C*Uv*Uv/2,W*1000],L('Дж','Дж'));}
+function e3(){const eps=pick([6,9,12,24,4.5]),r=pick([0.5,1,2]),Rr=pick([2,3,4,5,10,11]);const I=eps/(Rr+r);return QN(L(`ЭДС источника ${fz(eps)} В, внутреннее сопротивление ${fz(r)} Ом, сопротивление внешней цепи ${Rr} Ом. Найдите силу тока в цепи.`,`Ток көзінің ЭҚК-і ${fz(eps)} В, ішкі кедергісі ${fz(r)} Ом, сыртқы тізбектің кедергісі ${Rr} Ом. Тізбектегі ток күшін табыңыз.`),I,[eps/Rr,eps/r,eps*(Rr+r),eps/Math.abs(Rr-r)],L('А','А'));}
+function e4(){const R1=pick([2,3,4,6,10]),R2=pick([3,6,12,4,15]),R3=pick([1,2,5,8]);const Rp=R1*R2/(R1+R2),Re=Rp+R3;return QN(L(`Резисторы ${R1} Ом и ${R2} Ом соединены параллельно, и к ним последовательно подключён резистор ${R3} Ом. Найдите общее сопротивление.`,`${R1} Ом және ${R2} Ом резисторлар параллель жалғанған, оларға ${R3} Ом резистор тізбектей қосылған. Жалпы кедергіні табыңыз.`),Re,[R1+R2+R3,1/(1/R1+1/R2+1/R3),(R1+R2)/2+R3,Rp],L('Ом','Ом'));}
+function e5(){const Uv=pick([12,24,36,110,220]),Rr=pick([4,6,10,20,40,44]),t=pick([1,2,5,10]);const Qj=Uv*Uv/Rr*t*60;return QN(L(`Какое количество теплоты выделится в резисторе сопротивлением ${Rr} Ом за ${t} мин при напряжении ${Uv} В?`,`Кедергісі ${Rr} Ом резисторда ${Uv} В кернеуде ${t} мин ішінде қандай жылу мөлшері бөлінеді?`),Qj,[Uv*Uv/Rr*t,Uv*Rr*t*60,Uv/Rr*t*60,Qj/2],L('Дж','Дж'));}
+const EQ=()=>[
+ [L('Закон Кулона:','Кулон заңы:'),'F = k·|q<sub>1</sub>||q<sub>2</sub>|/r<sup>2</sup>',['F = k·q<sub>1</sub>q<sub>2</sub>/r','F = q<sub>1</sub>q<sub>2</sub>r<sup>2</sup>/k','F = G·q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>']],
+ [L('Закон Ома для полной цепи:','Толық тізбек үшін Ом заңы:'),'I = ε/(R + r)',['I = U/R','I = ε/R − r','I = (R + r)/ε']],
+ [L('Единица электрической ёмкости:','Электр сыйымдылығының бірлігі:'),L('фарад (Ф)','фарад (Ф)'),[L('кулон (Кл)','кулон (Кл)'),L('вольт (В)','вольт (В)'),L('генри (Гн)','генри (Гн)')]],
+ [L('Закон Джоуля — Ленца:','Джоуль — Ленц заңы:'),'Q = I<sup>2</sup>Rt',['Q = IRt','Q = I<sup>2</sup>R/t','Q = U<sup>2</sup>Rt']],
+];
+/* --- 4. Ток в средах. Магнитное поле --- */
+function c1(){const I=pick([1,2,3,4,5]),tm=pick([10,20,30,60]);const k=3.3e-7;const m=k*I*tm*60*1000;return QN(L(`Сколько меди выделится на катоде при электролизе за ${tm} мин при силе тока ${I} А? (k = 3,3·10<sup>−7</sup> кг/Кл)`,`Электролиз кезінде ${I} А ток күшінде ${tm} мин ішінде катодта қанша мыс бөлінеді? (k = 3,3·10<sup>−7</sup> кг/Кл)`),m,[k*I*tm*1000,m*1000,k*tm*60*1000/I,m/2],L('г','г'));}
+function c2(){const B=pick([0.1,0.2,0.4,0.5,0.8]),I=pick([2,4,5,6,10]),lc=pick([10,20,25,50]),a=pick([90,30,150,90]);const F=B*I*lc/100*Math.sin(a*Math.PI/180);return QN(L(`Проводник длиной ${lc} см с током ${I} А находится в однородном магнитном поле с индукцией ${fz(B)} Тл под углом ${a}° к линиям индукции. Найдите силу Ампера.`,`Ұзындығы ${lc} см, тогы ${I} А өткізгіш индукциясы ${fz(B)} Тл біртекті магнит өрісінде индукция сызықтарына ${a}° бұрышпен орналасқан. Ампер күшін табыңыз.`),F,[B*I*lc*Math.sin(a*Math.PI/180),B*I*lc/100,a===90?B*I*lc/50:B*I*lc/100*Math.cos(a*Math.PI/180),F*2,B*I/(lc/100),B*lc/100,I*lc/100/B],L('Н','Н'));}
+function c3(){const v=pick([1,2,4,5])*1e6,B=pick([0.01,0.05,0.1,0.2,0.5]);const F=1.6e-19*v*B;return QN(L(`Протон влетает в магнитное поле с индукцией ${fz(B)} Тл перпендикулярно линиям индукции со скоростью ${fz(v)} м/с. Найдите силу Лоренца (e = 1,6·10<sup>−19</sup> Кл).`,`Протон индукциясы ${fz(B)} Тл магнит өрісіне индукция сызықтарына перпендикуляр ${fz(v)} м/с жылдамдықпен ұшып кіреді. Лоренц күшін табыңыз (e = 1,6·10<sup>−19</sup> Кл).`),F,[1.6e-19*v/B,1.6e-19*B,F*1e3,v*B],L('Н','Н'));}
+function c4(){const v=pick([1,2,4,5])*1e6,B=pick([0.1,0.2,0.5,1]);const R_=1.67e-27*v/(1.6e-19*B);return QN(L(`Протон движется в однородном магнитном поле с индукцией ${fz(B)} Тл перпендикулярно линиям индукции со скоростью ${fz(v)} м/с. Найдите радиус окружности (m = 1,67·10<sup>−27</sup> кг, q = 1,6·10<sup>−19</sup> Кл).`,`Протон индукциясы ${fz(B)} Тл біртекті магнит өрісінде индукция сызықтарына перпендикуляр ${fz(v)} м/с жылдамдықпен қозғалады. Шеңбер радиусын табыңыз (m = 1,67·10<sup>−27</sup> кг, q = 1,6·10<sup>−19</sup> Кл).`),R_,[1.6e-19*B/(1.67e-27*v),1.67e-27*v*B/1.6e-19,R_*2,1.67e-27/(1.6e-19*B)],L('м','м'));}
+const CQ=()=>[
+ [L('Носители электрического тока в металлах:','Металдардағы электр тогын тасушылар:'),L('свободные электроны','еркін электрондар'),[L('положительные и отрицательные ионы','оң және теріс иондар'),L('электроны и дырки','электрондар мен кемтіктер'),L('протоны','протондар')]],
+ [L('Носители электрического тока в электролитах:','Электролиттердегі электр тогын тасушылар:'),L('положительные и отрицательные ионы','оң және теріс иондар'),[L('свободные электроны','еркін электрондар'),L('электроны и дырки','электрондар мен кемтіктер'),L('нейтральные молекулы','бейтарап молекулалар')]],
+ [L('Направление силы Ампера определяют по правилу…','Ампер күшінің бағытын … ережесі бойынша анықтайды'),L('левой руки','сол қол'),[L('буравчика','бұрғы'),L('правой руки','оң қол'),L('Ленца','Ленц')]],
+ [L('Направление линий магнитного поля прямого тока определяют по правилу…','Түзу токтың магнит өрісі сызықтарының бағытын … ережесі бойынша анықтайды'),L('буравчика','бұрғы'),[L('левой руки','сол қол'),L('моментов','моменттер'),L('Ленца','Ленц')]],
+ [L('Вещества с магнитной проницаемостью μ ≫ 1 называются…','Магнит өтімділігі μ ≫ 1 болатын заттар … деп аталады'),L('ферромагнетиками','ферромагнетиктер'),[L('парамагнетиками','парамагнетиктер'),L('диамагнетиками','диамагнетиктер'),L('диэлектриками','диэлектриктер')]],
+ [L('Единица магнитной индукции:','Магнит индукциясының бірлігі:'),L('тесла (Тл)','тесла (Тл)'),[L('вебер (Вб)','вебер (Вб)'),L('фарад (Ф)','фарад (Ф)'),L('генри (Гн)','генри (Гн)')]],
+];
+const SLOTS=[m1,m2,m3,m4,m5, q1,q2,q3,q4,()=>R()<.5?q5():TH(TQ), e1,e2,e3,e4,()=>R()<.5?e5():TH(EQ), c1,c2,c3,c4,()=>TH(CQ)];
+
+// построение варианта: одинаково для всех на данном варианте
+function seedOf(v,i){let h=2166136261;for(const c of `kr-fz-${v}-${i}-2026`)h=Math.imul(h^c.charCodeAt(0),16777619);for(let k=0;k<3;k++){h^=h>>>13;h=Math.imul(h,0x5bd1e995);}return h>>>0;}
+function buildVariant(v){const out=[];SLOTS.forEach((g,i)=>{R=mulberry(seedOf(v,i));const T=g();const w=[];T.w.forEach(x=>{if(x!==T.a&&!w.includes(x))w.push(x);});
+    let k=2;while(w.length<3&&k<40){const c=T.a.replace(/\d+/,m=>String(+m+k));if(c!==T.a&&!w.includes(c))w.push(c);k++;}while(w.length<3)w.push(['(0; 1)','[1; +∞)','(−∞; −1]'][w.length]);
+    const opts=shuffle([T.a,...w.slice(0,3)]);out.push({q:T.q,opts,ans:opts.indexOf(T.a),topic:Math.floor(i/5)});});R=Math.random;return out;}
+
+/* ================== интерфейс ================== */
+const UI=()=>({eyebrow:L('Физика · 10 класс · 1 семестр','Физика · 10-сынып · 1-семестр'),title:L('Семестровая контрольная работа по физике','Физикадан семестрлік бақылау жұмысы'),
+ intro:L(`20 заданий с выбором одного ответа: механика, молекулярная физика и термодинамика, электростатика и постоянный ток, ток в средах и магнитное поле. Время — ${DURATION_MIN} минут. Можно пользоваться калькулятором (на отдельном устройстве). Каждый выход из теста (закрыть страницу, свернуть браузер, переключиться на другое приложение) записывается; после ${MAX_LEAVES}-го выхода тест завершается автоматически. `+'\n\n'+PEN_RULES(),`Бір жауапты таңдайтын 20 тапсырма: механика, молекулалық физика және термодинамика, электростатика және тұрақты ток, түрлі ортадағы ток және магнит өрісі. Уақыты — ${DURATION_MIN} минут. Калькуляторды (бөлек құрылғыда) пайдалануға болады. Тесттен әр шығу (бетті жабу, браузерді жию, басқа қосымшаға ауысу) жазылады; ${MAX_LEAVES}-ші шығудан кейін тест автоматты түрде аяқталады. `+'\n\n'+PEN_RULES()),
+ lName:L('Фамилия и имя','Тегі және аты'),lGroup:L('Группа','Топ'),lVar:L('Вариант','Нұсқа'),start:L('Начать контрольную','Бақылау жұмысын бастау'),rulesH:L('Правила','Ережелер'),
+ teacher:L('Для преподавателя','Оқытушыға арналған'),prev:L('← Назад','← Артқа'),next:L('Далее →','Келесі →'),finish:L('Завершить и получить результат','Аяқтау және нәтижені алу'),
+ resEyebrow:L('Результат контрольной работы','Бақылау жұмысының нәтижесі'),score:L('Баллы','Балл'),grade:L('Оценка','Баға'),timeUsed:L('Время','Уақыт'),
+ save:L('Сохранить отчёт Word (.docx)','Word есебін сақтау (.docx)'),share:L('Отправить файл (WhatsApp, Telegram, почта)','Файлды жіберу (WhatsApp, Telegram, пошта)'),copy:L('Скопировать результат текстом','Нәтижені мәтінмен көшіру'),
+ details:L('Ответы по заданиям','Тапсырмалар бойынша жауаптар'),newAttempt:L('Новая попытка (нужен пароль преподавателя)','Жаңа әрекет (оқытушы құпиясөзі қажет)'),
+ pass:L('Пароль преподавателя','Оқытушы құпиясөзі'),login:L('Войти','Кіру'),keyNote:L('Ключ ответов по вариантам (буквы А, Б, В, Г — одинаковые на русском и казахском).','Нұсқалар бойынша жауаптар кілті (А, Б, В, Г әріптері орыс және қазақ тілдерінде бірдей).'),
+ verifyH:L('Проверка отчёта','Есепті тексеру'),verifyNote:L('Введите ФИО и группу из отчёта и скопируйте строку ответов — приложение пересчитает баллы и покажет контрольный код. Если код в отчёте другой, отчёт изменяли.','Есептегі аты-жөні мен тобын енгізіп, жауаптар жолын көшіріңіз — қосымша балдарды қайта есептеп, бақылау кодын көрсетеді. Есептегі код басқа болса, есеп өзгертілген.'),
+ ansLine:L('Строка ответов из отчёта','Есептегі жауаптар жолы'),verify:L('Проверить','Тексеру'),unlock:L('Разрешить новую попытку на этом устройстве','Осы құрылғыда жаңа әрекетке рұқсат беру'),back:L('← На главную','← Басты бетке'),retryH:L('Повторная попытка','Қайта тапсыру'),retryNote:L('Если преподаватель разрешил пересдачу, отправьте ему номер этой попытки — он пришлёт одноразовый код. Номер попытки:','Оқытушы қайта тапсыруға рұқсат берсе, оған осы әрекеттің нөмірін жіберіңіз — ол бір реттік код жібереді. Әрекет нөмірі:'),uLabel:L('Одноразовый код от преподавателя','Оқытушыдан бір реттік код'),uBtn:L('Начать новую попытку','Жаңа әрекетті бастау'),genH:L('Одноразовый код для пересдачи','Қайта тапсыруға арналған бір реттік код'),genNote:L('Студент присылает номер попытки (6 цифр — на экране результата и в отчёте Word). Введите его — получите код. Код подходит только к этой попытке: после пересдачи номер попытки меняется, и старый код больше не работает.','Студент әрекет нөмірін жібереді (6 цифр — нәтиже экранында және Word есебінде). Оны енгізіңіз — код аласыз. Код тек осы әрекетке жарайды: қайта тапсырғаннан кейін әрекет нөмірі өзгереді, ескі код енді жұмыс істемейді.'),genLabel:L('Номер попытки студента','Студенттің әрекет нөмірі'),genBtn:L('Получить код','Кодты алу')});
+function rulesHTML(){return[L(`Введите фамилию, имя, группу и выберите вариант, который назвал преподаватель.`,`Тегіңізді, атыңызды, тобыңызды енгізіп, оқытушы айтқан нұсқаны таңдаңыз.`),L(`На работу даётся ${DURATION_MIN} минут; таймер вверху. По истечении времени работа завершится автоматически.`,`Жұмысқа ${DURATION_MIN} минут беріледі; таймер жоғарыда. Уақыт біткенде жұмыс автоматты түрде аяқталады.`),L('В каждом задании выберите один ответ. До завершения ответы можно менять; номера вверху — быстрый переход.','Әр тапсырмада бір жауапты таңдаңыз. Аяқтағанша жауаптарды өзгертуге болады; жоғарыдағы нөмірлер — жылдам өту.'),L('Не закрывайте страницу и не переключайтесь на другие приложения — выходы из теста фиксируются в отчёте.','Бетті жаппаңыз және басқа қосымшаларға ауыспаңыз — тесттен шығулар есепке жазылады.'),L('Пересдача: после одноразового кода от преподавателя выбирайте «Случайный вариант» — программа выдаст новый вариант со своими числами.','Қайта тапсыру: оқытушыдан бір реттік код алғаннан кейін «Кездейсоқ нұсқаны» таңдаңыз — бағдарлама жаңа нұсқа береді.'),L('После завершения сохраните отчёт Word и отправьте его преподавателю (WhatsApp, Telegram или почта).','Аяқтағаннан кейін Word есебін сақтап, оқытушыға жіберіңіз (WhatsApp, Telegram немесе пошта).')].map(x=>`<li>${x}</li>`).join('');}
+function applyUI(){const u=UI();document.querySelectorAll('[data-i]').forEach(e=>{if(u[e.dataset.i]!==undefined)e.textContent=u[e.dataset.i];});$('#rules').innerHTML=rulesHTML();document.documentElement.lang=LANG==='kz'?'kk':'ru';
+  [...$('#langSw').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));$('#fVar').querySelectorAll('option').forEach(o=>o.textContent=o.value==='rnd'?L('Случайный вариант (для пересдачи)','Кездейсоқ нұсқа (қайта тапсыру үшін)'):L('Вариант ','Нұсқа ')+o.value);$('#kvIn').placeholder=L('напр. 347','мыс. 347');}
+
+/* ================== состояние ================== */
+let S=null;const KEY='kr-fz-state';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+try{S=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){S=null;}
+let QS=[],cur=0,tick=null;
+function show(id){['vStart','vTest','vRes','vTeach'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));scrollTo(0,0);}
+function startTest(){const name=$('#fName').value.trim().replace(/\s+/g,' '),group=$('#fGroup').value.trim(),rnd=$('#fVar').value==='rnd',v=rnd?100+Math.floor(Math.random()*900):+$('#fVar').value;const m=$('#startMsg');
+  if(name.length<3||!group){m.textContent=L('Введите фамилию, имя и группу.','Тегіңізді, атыңызды және тобыңызды енгізіңіз.');m.classList.remove('hidden');return;}
+  let tries=1;try{tries=(+localStorage.getItem('kr-fz-tries')||0)+1;localStorage.setItem('kr-fz-tries',tries);}catch(_){}
+  S={id:newId(),tries,name,group,v,ans:Array(NQ).fill(-1),qt:Array(NQ).fill(0),start:Date.now(),deadline:Date.now()+DURATION_MIN*60000,leaves:0,done:false,retake:rnd};save();openTest();}
+const MAX_LEAVES=5, FAST_MIN=10, FAST_ANNUL=5, FAST_S=15;
+// критерий: выходы и ранняя сдача. Шаг шкалы: B+ → B; «на букву» = 3 шага: B+ → C+
+const PEN=(lv,mn)=>{let st=0;const why=[];if(lv>=4){st+=3;why.push(L(`${lv} выходов из теста: −1 буква`,`тесттен ${lv} шығу: −1 әріп`));}else if(lv>=2){st+=1;why.push(L(`${lv} выхода из теста: −1 ступень`,`тесттен ${lv} шығу: −1 саты`));}
+  const annul=mn<FAST_ANNUL;if(annul)why.push(L(`сдано за ${mn} мин (меньше ${FAST_ANNUL} мин): работа не засчитана`,`${mn} минутта тапсырылды (${FAST_ANNUL} минуттан аз): жұмыс есептелмеді`));else if(mn<FAST_MIN){st+=3;why.push(L(`сдано за ${mn} мин (меньше ${FAST_MIN} мин): −1 буква`,`${mn} минутта тапсырылды (${FAST_MIN} минуттан аз): −1 әріп`));}return{st,annul,why};};
+const applyPen=(g,pn)=>{if(!pn.st&&!pn.annul)return g;const F=GSCALE[GSCALE.length-1];if(pn.annul)return{l:F[1],d:F[2],t:F[3],down:g.l,why:pn.why};const k=GSCALE.findIndex(z=>z[1]===g.l),x=GSCALE[Math.min(GSCALE.length-1,k+pn.st)];return{l:x[1],d:x[2],t:x[3],down:g.l,why:pn.why};};
+const usedMin=()=>Math.floor((S.end-S.start)/60000);
+const isFast=m=>m<FAST_MIN;
+const PEN_RULES=()=>L(`Критерий: 0–1 выход — без снижения; 2–3 выхода — оценка ниже на одну ступень (B+ → B); 4–5 выходов — ниже на одну букву (B+ → C+), на 5-м выходе тест закрывается. Сдача быстрее ${FAST_MIN} мин — ниже на одну букву; быстрее ${FAST_ANNUL} мин — работа не засчитывается (F, пересдача). Снижения складываются.`,`Критерий: 0–1 шығу — төмендетілмейді; 2–3 шығу — баға бір сатыға төмен (B+ → B); 4–5 шығу — бір әріпке төмен (B+ → C+), 5-ші шығуда тест жабылады. ${FAST_MIN} минуттан жылдам тапсыру — бір әріпке төмен; ${FAST_ANNUL} минуттан жылдам — жұмыс есептелмейді (F, қайта тапсыру). Төмендетулер қосылады.`);
+const qSec=i=>Math.round(((S.qt||[])[i]||0)/1000);
+const fastN=()=>S.ans.filter((a,i)=>a>=0&&qSec(i)<FAST_S).length;
+const secTxt=i=>{const t=qSec(i);return t<60?t+' '+L('с','с'):Math.floor(t/60)+' '+L('мин','мин')+' '+(t%60)+' '+L('с','с');};
+function goAway(){if(!S||S.done||S.awayAt)return;S.leaves=(S.leaves||0)+1;S.awayAt=Date.now();S.log=S.log||[];S.log.push([Date.now(),0]);save();if(S.leaves>=MAX_LEAVES){S.awayAt=0;S.autoLeaves=true;finish(true);}}
+function comeBack(){if(!S||S.done||!S.awayAt)return;const d=Math.max(0,Math.min(Date.now(),S.deadline)-S.awayAt);S.awayMs=(S.awayMs||0)+d;if(S.log&&S.log.length)S.log[S.log.length-1][1]=d;S.awayAt=0;save();showLeaves(true);}
+function leavesTxt(){const n=S.leaves||0;const ax=S.autoLeaves?L(` Тест завершён автоматически после ${MAX_LEAVES}-го выхода.`,` Тест ${MAX_LEAVES}-ші шығудан кейін автоматты түрде аяқталды.`):'';return n?L(`Выходов из теста: ${n} (вне теста ${fmtT(S.awayMs||0)}).`,`Тесттен шығулар: ${n} (тесттен тыс ${fmtT(S.awayMs||0)}).`)+ax:L('Выходов из теста: 0','Тесттен шығулар: 0');}
+function showLeaves(alert){const n=S.leaves||0;const b=$('#tLeaves');b.textContent=L('Выходы: ','Шығу: ')+n+' / '+MAX_LEAVES;b.classList.toggle('bad',n>0);
+  const w=$('#leaveWarn');if(alert&&n>0){w.textContent=L(`Вы выходили из теста (закрывали окно или переключались на другое приложение). Количество выходов: ${n} из ${MAX_LEAVES}. После ${MAX_LEAVES}-го выхода тест завершится автоматически с теми ответами, которые уже даны. Осталось выходов: ${MAX_LEAVES-n}.`,`Сіз тесттен шықтыңыз (терезені жаптыңыз немесе басқа қосымшаға ауыстыңыз). Шығулар саны: ${n} / ${MAX_LEAVES}. ${MAX_LEAVES}-ші шығудан кейін тест берілген жауаптармен автоматты түрде аяқталады. Қалған шығулар: ${MAX_LEAVES-n}.`);w.classList.remove('hidden');}}
+function newId(){let x='';try{const a=new Uint32Array(1);crypto.getRandomValues(a);x=String(a[0]%900000+100000);}catch(_){x=String(100000+Math.floor(Math.random()*900000));}return x;}
+function unlockCode(id){let h=7;for(const ch of 'unlock|'+String(id).trim()+'|'+SALT)h=(Math.imul(h,31)+ch.codePointAt(0))>>>0;h^=h>>>15;h=Math.imul(h,2246822507)>>>0;h^=h>>>13;return String((h>>>0)%1000000).padStart(6,'0');}
+function resetAttempt(){S=null;try{localStorage.removeItem(KEY);}catch(_){}warned=false;$('#fName').value='';$('#fGroup').value='';$('#uCode').value='';$('#uMsg').classList.add('hidden');$('#tPanel').classList.add('hidden');$('#tLogin').classList.remove('hidden');$('#tPass').value='';show('vStart');}
+function openTest(){QS=buildVariant(S.v);cur=0;show('vTest');$('#tWho').textContent=S.name;renderQ();clearInterval(tick);tick=setInterval(updTimer,500);updTimer();comeBack();showLeaves((S.leaves||0)>0);}
+function updTimer(){const now=Date.now();if(!S.qt)S.qt=Array(NQ).fill(0);if(S.lastT&&!document.hidden&&!S.awayAt){S.qt[cur]+=Math.min(now-S.lastT,2000);}S.lastT=now;save();
+  const left=Math.max(0,S.deadline-Date.now());const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);const t=$('#tTimer');t.textContent=`${m}:${String(s).padStart(2,'0')}`;t.classList.toggle('low',left<5*60000);if(left<=0)finish(true);}
+function renderQ(){const q=QS[cur],let_=LET();$('#tVar').textContent=L('Вариант ','Нұсқа ')+S.v+(S.retake?L(' (пересдача)',' (қайта тапсыру)'):'');$('#qNum').textContent=L('Задание ','Тапсырма ')+(cur+1)+' / '+NQ;$('#qTopic').textContent=TOP()[q.topic];
+  $('#qText').innerHTML=q.q;$('#qOpts').innerHTML=q.opts.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="${S.ans[cur]===j}"><span class="k">${let_[j]}</span><span>${o}</span></button>`).join('');
+  $('#tGrid').innerHTML=QS.map((x,i)=>`<button data-g="${i}" class="${S.ans[i]>=0?'done':''} ${i===cur?'cur':''}">${i+1}</button>`).join('');
+  $('#bPrev').disabled=cur===0;$('#bNext').textContent=cur===NQ-1?L('К завершению ↓','Аяқтауға ↓'):UI().next;$('#finWarn').classList.add('hidden');}
+// перерисовка вопроса после смены языка
+function rebuild(){if(S&&!S.done&&!$('#vTest').classList.contains('hidden')){QS=buildVariant(S.v);renderQ();}if(S&&S.done&&!$('#vRes').classList.contains('hidden'))showResult();}
+let warned=false;
+let warnedFast=false;
+function finish(auto){if(!S||S.done)return;if(!auto&&!warnedFast&&isFast(Math.floor((Date.now()-S.start)/60000))){warnedFast=true;const w=$('#finWarn');w.textContent=L(`Прошло меньше ${FAST_MIN} минут. Если сдать работу сейчас, оценка будет снижена (быстрее ${FAST_ANNUL} мин — работа не засчитывается). Проверьте ответы или нажмите «Завершить» ещё раз.`,`${FAST_MIN} минуттан аз уақыт өтті. Жұмысты қазір тапсырсаңыз, баға төмендетіледі (${FAST_ANNUL} минуттан жылдам — жұмыс есептелмейді). Жауаптарды тексеріңіз немесе «Аяқтау» батырмасын тағы басыңыз.`);w.classList.remove('hidden');w.scrollIntoView({block:'center'});return;}const empty=S.ans.filter(a=>a<0).length;if(!auto&&empty&&!warned){warned=true;const w=$('#finWarn');w.textContent=L(`Без ответа осталось заданий: ${empty}. Нажмите «Завершить» ещё раз, чтобы закончить.`,`Жауапсыз қалған тапсырмалар: ${empty}. Аяқтау үшін «Аяқтау» батырмасын тағы басыңыз.`);w.classList.remove('hidden');w.scrollIntoView({block:'center'});return;}
+  clearInterval(tick);comeBack();S.done=true;S.end=Math.min(Date.now(),S.deadline);S.auto=!!auto;save();showResult();}
+function calc(){QS=buildVariant(S.v);const ok=S.ans.map((a,i)=>a===QS[i].ans);const n=ok.filter(Boolean).length;const pct=Math.round(n/NQ*100);let grade=GRADE(pct);if(S.done)grade=applyPen(grade,PEN(S.leaves||0,usedMin()));return{ok,n,pct,grade};}
+function hashCode(str){let h=5381;for(const ch of str)h=((h*33)^ch.codePointAt(0))>>>0;return h.toString(36).toUpperCase().padStart(7,'0').slice(-7);}
+const ansLine=()=>`В${S.v}: `+S.ans.map((a,i)=>(i+1)+(a<0?'—':['А','Б','В','Г'][a])).join(' ')+` | выходы: ${S.leaves||0} | время: ${usedMin()} мин`;
+const codeFor=(name,group,line)=>hashCode(name.toLowerCase()+'|'+group.toLowerCase()+'|'+line+'|'+SALT);
+const fmtT=ms=>{const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return `${m} ${L('мин','мин')} ${s} ${L('с','с')}`;};
+const dt=t=>{const d=new Date(t);return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});};
+function showResult(){const r=calc();show('vRes');$('#rName').textContent=`${S.name}, ${S.group}`;$('#rScore').textContent=`${r.n} / ${NQ}`;$('#rGrade').innerHTML=esc(r.grade.l)+`<div class="small muted" style="font-weight:600">${r.grade.d} · ${esc(TRAD(r.grade.t))}</div>`;$('#rTime').textContent=fmtT(S.end-S.start);if(!S.id){S.id=newId();save();}$('#rId').textContent=S.id;const rl=$('#rLeaves');rl.textContent=leavesTxt()+(r.grade.why?' '+L('Оценка снижена: ','Баға төмендетілді: ')+r.grade.why.join('; ')+L(` (без снижения — ${r.grade.down}).`,` (төмендетусіз — ${r.grade.down}).`):'');rl.className='status '+((S.leaves||0)||r.grade.why?'bad':'ok');
+  $('#howSend').innerHTML=[L('Нажмите «Сохранить отчёт Word» — файл появится в «Загрузках» (на iPhone — в приложении «Файлы»).','«Word есебін сақтау» батырмасын басыңыз — файл «Жүктеулер» қалтасында пайда болады (iPhone-да — «Файлдар» қосымшасында).'),L('Откройте WhatsApp/Telegram, чат с преподавателем → скрепка 📎 → «Документ» → выберите файл.','WhatsApp/Telegram-да оқытушымен чатты ашыңыз → қыстырғыш 📎 → «Құжат» → файлды таңдаңыз.'),L('Если файл не сохраняется — нажмите «Скопировать результат текстом» и вставьте текст в чат.','Файл сақталмаса — «Нәтижені мәтінмен көшіру» батырмасын басып, мәтінді чатқа қойыңыз.')].map(x=>`<li>${x}</li>`).join('');
+  const let_=['А','Б','В','Г'];$('#rTable').innerHTML=`<tr><th>№</th><th>${L('Тема','Тақырып')}</th><th>${L('Ответ','Жауап')}</th><th>${L('Итог','Нәтиже')}</th><th>${L('Время','Уақыт')}</th></tr>`+QS.map((q,i)=>`<tr><td>${i+1}</td><td>${esc(TOP()[q.topic])}</td><td>${S.ans[i]<0?'—':let_[S.ans[i]]}</td><td class="${r.ok[i]?'y':'n'}">${r.ok[i]?'✓':'✗'}</td><td${S.ans[i]>=0&&qSec(i)<FAST_S?' class="n" title="'+L('слишком быстро','тым жылдам')+'"':''}>${secTxt(i)}${S.ans[i]>=0&&qSec(i)<FAST_S?' ⚡':''}</td></tr>`).join('');
+  $('#bShare').classList.toggle('hidden',!canShareFiles());}
+
+/* ================== отчёт Word (.docx) ================== */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
+function zip(files){const enc=new TextEncoder();const parts=[],cd=[];let off=0;
+  for(const[name,text]of files){const nb=enc.encode(name),db=enc.encode(text),c=crc32(db);const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nb,db);const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x0800,true);d.setUint16(10,0,true);d.setUint16(12,0,true);d.setUint16(14,0x21,true);d.setUint32(16,c,true);d.setUint32(20,db.length,true);d.setUint32(24,db.length,true);d.setUint16(28,nb.length,true);d.setUint32(42,off,true);
+    cd.push(new Uint8Array(d.buffer),nb);off+=30+nb.length+db.length;}
+  const cdSize=cd.reduce((s,a)=>s+a.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdSize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});}
+const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// html (только текст и <sup>) → runs
+function runs(html,o){o=o||{};const pr=x=>`<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${o.b?'<w:b/>':''}${x?'<w:vertAlign w:val="superscript"/>':''}<w:sz w:val="${o.sz||24}"/>${o.color?`<w:color w:val="${o.color}"/>`:''}</w:rPr>`;
+  const t=html.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ');let out='';const re=/<sup>(.*?)<\/sup>/g;let last=0,m;
+  while((m=re.exec(t))){if(m.index>last)out+=`<w:r>${pr(0)}<w:t xml:space="preserve">${xe(t.slice(last,m.index).replace(/<[^>]+>/g,''))}</w:t></w:r>`;out+=`<w:r>${pr(1)}<w:t xml:space="preserve">${xe(m[1].replace(/<[^>]+>/g,''))}</w:t></w:r>`;last=re.lastIndex;}
+  if(last<t.length)out+=`<w:r>${pr(0)}<w:t xml:space="preserve">${xe(t.slice(last).replace(/<[^>]+>/g,''))}</w:t></w:r>`;return out;}
+const para=(html,o)=>{o=o||{};return `<w:p><w:pPr>${o.center?'<w:jc w:val="center"/>':''}<w:spacing w:after="${o.after??80}"/></w:pPr>${runs(html,o)}</w:p>`;};
+const cell=(html,w,o)=>{o=o||{};return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:''}<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr>${o.center?'<w:jc w:val="center"/>':''}<w:spacing w:after="0"/></w:pPr>${runs(html,o)}</w:p></w:tc>`;};
+function buildDocx(){const r=calc();const let_=['А','Б','В','Г'];const line=ansLine();const code=codeFor(S.name,S.group,line);
+  const W=[550,1600,3900,1300,1100,1000];const B='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="8" w:space="0" w:color="666666"/>`).join('')+'</w:tblBorders>';
+  const head=[ '№',L('Тема','Тақырып'),L('Задание','Тапсырма'),L('Ответ студента','Студент жауабы'),L('Результат','Нәтиже'),L('Время','Уақыт')];
+  let rows=`<w:tr><w:trPr><w:tblHeader/></w:trPr>${head.map((h,i)=>cell(h,W[i],{b:1,center:1,fill:'D9E2F3',sz:22})).join('')}</w:tr>`;
+  QS.forEach((q,i)=>{const a=S.ans[i];rows+=`<w:tr>${cell(String(i+1),W[0],{center:1,sz:22})}${cell(TOP()[q.topic],W[1],{sz:20})}${cell(q.q,W[2],{sz:20})}${cell(a<0?L('нет ответа','жауап жоқ'):let_[a]+') '+q.opts[a],W[3],{sz:20})}${cell(r.ok[i]?L('верно','дұрыс'):L('неверно','қате'),W[4],{center:1,b:1,sz:20,color:r.ok[i]?'157A43':'B42318'})}${cell(secTxt(i)+(a>=0&&qSec(i)<FAST_S?' ⚡':''),W[5],{center:1,sz:20,color:a>=0&&qSec(i)<FAST_S?'B42318':'000000'})}</w:tr>`;});
+  const info=[[L('Студент','Студент'),S.name],[L('Номер попытки','Әрекет нөмірі'),(S.id||'—')+(S.tries>1?L(` (попытка на этом устройстве: ${S.tries})`,` (осы құрылғыдағы әрекет: ${S.tries})`):'')],[L('Группа','Топ'),S.group],[L('Вариант','Нұсқа'),String(S.v)+(S.retake?L(' (случайный, пересдача)',' (кездейсоқ, қайта тапсыру)'):'')],[L('Начало','Басталуы'),dt(S.start)],[L('Окончание','Аяқталуы'),dt(S.end)+(S.auto?(S.autoLeaves?L(` (тест закрыт: ${MAX_LEAVES} выходов)`,` (тест жабылды: ${MAX_LEAVES} шығу)`):L(' (время истекло)',' (уақыт бітті)')):'')],[L('Затрачено времени','Жұмсалған уақыт'),fmtT(S.end-S.start)],[L('Выходов из теста (закрывал окно / переключался)','Тесттен шығулар (терезені жапты / ауысты)'),String(S.leaves||0)+((S.leaves||0)?L(`; вне теста ${fmtT(S.awayMs||0)}; время выходов: `,`; тесттен тыс ${fmtT(S.awayMs||0)}; шығу уақыттары: `)+(S.log||[]).map(([t,d])=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' ('+fmtT(d)+')').join(', '):'')],[L('Правильных ответов','Дұрыс жауаптар'),`${r.n} ${L('из','/')} ${NQ} (${r.pct} %)`],[L('Оценка','Баға'),gstr(r.grade)]];
+  const iw=[3200,6200];let itab=info.map(([k,v])=>`<w:tr>${cell(k,iw[0],{b:1,sz:22,fill:'F2F4F8'})}${cell(esc(v),iw[1],{sz:22,b:k===L('Оценка','Баға')})}</w:tr>`).join('');
+  const body=para(L('Семестровая контрольная работа по физике','Физикадан семестрлік бақылау жұмысы'),{b:1,sz:30,center:1,after:60})+para(L('Физика · 1 семестр','Физика · 1-семестр'),{center:1,sz:24,after:200})
+   +`<w:tbl><w:tblPr><w:tblW w:w="9400" w:type="dxa"/>${B}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${iw.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${itab}</w:tbl>`
+   +para('',{after:120})+para(L('Ответы по заданиям','Тапсырмалар бойынша жауаптар'),{b:1,sz:26,after:100})
+   +`<w:tbl><w:tblPr><w:tblW w:w="9400" w:type="dxa"/>${B}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows}</w:tbl>`
+   +para('',{after:120})+para(L('Строка ответов: ','Жауаптар жолы: ')+line,{sz:20})+para(L('Контрольный код: ','Бақылау коды: ')+code,{sz:20,b:1});
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="850" w:bottom="1000" w:left="1250" w:header="600" w:footer="600" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  return zip([['[Content_Types].xml',ct],['_rels/.rels',rels],['word/document.xml',doc]]);}
+const fileName=()=>`${L('Контрольная','Бақылау')}_${S.group}_${S.name}_${L('вар','нұс')}${S.v}.docx`.replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'_');
+function canShareFiles(){try{const f=new File([new Blob(['x'])],'t.docx',{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});return !!(navigator.canShare&&navigator.canShare({files:[f]}));}catch(e){return false;}}
+function msg(t,cls){const m=$('#sendMsg');m.className='status '+cls;m.textContent=t;}
+let dl=null;const dlReady=(async()=>{try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads');}catch(e){dl=null;}})();
+async function saveDocx(){const blob=buildDocx(),name=fileName();
+  if(canShareFiles()){try{await navigator.share({files:[new File([blob],name,{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})],title:name});msg(L('Файл передан в выбранное приложение (WhatsApp, Telegram, «Файлы»).','Файл таңдалған қосымшаға берілді (WhatsApp, Telegram, «Файлдар»).'),'ok');return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  if(dl){try{await dl.save({filename:name,data:blob});msg(L('Файл сохранён. Теперь отправьте его преподавателю (см. инструкцию ниже).','Файл сақталды. Енді оны оқытушыға жіберіңіз (төмендегі нұсқаулықты қараңыз).'),'ok');return;}catch(e){if(e&&e.code==='declined'){msg(L('Сохранение отменено.','Сақтау тоқтатылды.'),'warn');return;}}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);msg(L('Файл скачивается. Если ничего не произошло — нажмите «Отправить файл» или «Скопировать результат текстом».','Файл жүктелуде. Ештеңе болмаса — «Файлды жіберу» немесе «Нәтижені мәтінмен көшіру» батырмасын басыңыз.'),'ok');}
+  catch(e){msg(L('Не удалось сохранить файл на этом устройстве. Скопируйте результат текстом.','Бұл құрылғыда файлды сақтау мүмкін болмады. Нәтижені мәтінмен көшіріңіз.'),'bad');}}
+async function shareDocx(){const f=new File([buildDocx()],fileName(),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});try{await navigator.share({files:[f],title:fileName()});msg(L('Файл передан в выбранное приложение.','Файл таңдалған қосымшаға жіберілді.'),'ok');}catch(e){if(e&&e.name!=='AbortError')msg(L('Отправка недоступна здесь — сохраните файл кнопкой выше.','Мұнда жіберу мүмкін емес — файлды жоғарыдағы батырмамен сақтаңыз.'),'warn');}}
+function resultText(){const r=calc();const let_=['А','Б','В','Г'];return [L('Семестровая контрольная по физике (1 семестр)','Физикадан семестрлік бақылау (1-семестр)'),`${L('Студент','Студент')}: ${S.name}`,`${L('Группа','Топ')}: ${S.group}`,`${L('Вариант','Нұсқа')}: ${S.v}`,`${L('Номер попытки','Әрекет нөмірі')}: ${S.id||'—'}`,`${L('Результат','Нәтиже')}: ${r.n}/${NQ} (${r.pct} %), ${L('оценка','баға')} ${gstr(r.grade)}`,`${L('Время','Уақыт')}: ${fmtT(S.end-S.start)}, ${L('выходов','шығулар')}: ${S.leaves||0}`,ansLine(),`${L('Код','Код')}: ${codeFor(S.name,S.group,ansLine())}`].join('\n');}
+async function copyText(){const t=resultText();try{await navigator.clipboard.writeText(t);msg(L('Результат скопирован — вставьте его в чат с преподавателем.','Нәтиже көшірілді — оны оқытушымен чатқа қойыңыз.'),'ok');}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');msg(L('Результат скопирован.','Нәтиже көшірілді.'),'ok');}catch(_){msg(t,'warn');}ta.remove();}}
+
+/* ================== преподаватель ================== */
+let kv=1;
+function renderKey(){$('#kvLbl').textContent=L('Случайный вариант (пересдача) — номер из отчёта:','Кездейсоқ нұсқа (қайта тапсыру) — есептегі нөмір:');$('#bKv').textContent=L('Показать ключ','Кілтті көрсету');$('#keyVar').innerHTML=`<span class="small muted" style="padding:8px 10px">${L('Вариант','Нұсқа')}:</span>`+Array.from({length:25},(_,k)=>k+1).map(v=>`<button data-kv="${v}" aria-pressed="${v===kv}" style="min-width:44px">${v}</button>`).join('');const Q2=buildVariant(kv);
+  $('#keyTable').innerHTML=(kv>25?`<caption style="text-align:left;font-weight:700;padding:6px 0">${L('Вариант','Нұсқа')} ${kv}</caption>`:'')+`<tr><th>№</th><th>${L('Задание','Тапсырма')}</th><th>${L('Ответ','Жауап')}</th></tr>`+Q2.map((q,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${q.q}</td><td><b>${['А','Б','В','Г'][q.ans]}</b>) ${q.opts[q.ans]}</td></tr>`).join('');}
+function verify(){const name=$('#vName').value.trim().replace(/\s+/g,' '),group=$('#vGroup').value.trim(),line=$('#vLine').value.trim().replace(/\s+/g,' ');const m=line.match(/^В(\d+):\s*(.*)$/);const box=$('#vRes2');
+  if(!m){box.innerHTML=`<div class="status bad">${L('Строка должна начинаться с «В1:», «В2:» …','Жол «В1:», «В2:» … деп басталуы керек')}</div>`;return;}
+  const v=+m[1],Q2=buildVariant(v);const picks=Array(NQ).fill(-1);m[2].split('|')[0].trim().split(' ').forEach(tok=>{const t=tok.match(/^(\d+)(.)$/);if(t){const i=+t[1]-1,c='АБВГ'.indexOf(t[2]);if(i>=0&&i<NQ)picks[i]=c;}});
+  const n=picks.filter((p,i)=>p===Q2[i].ans).length,pct=Math.round(n/NQ*100);const lv=(m[2].match(/выходы:\s*(\d+)/)||[])[1],tm=(m[2].match(/время:\s*(\d+)/)||[])[1];let g2=GRADE(pct);g2=applyPen(g2,PEN(+(lv||0),tm===undefined?99:+tm));box.innerHTML=`<div class="status ok">${L('Правильных','Дұрыс')}: ${n}/${NQ} (${pct} %), ${L('оценка','баға')} ${gstr(g2)}<br>${L('Время выполнения','Орындау уақыты')}: <b>${tm===undefined?'—':tm+' '+L('мин','мин')}</b><br>${L('Выходов из теста','Тесттен шығулар')}: <b>${lv===undefined?'—':lv}</b><br>${L('Контрольный код должен быть','Бақылау коды мынадай болуы керек')}: <b>${codeFor(name,group,`В${v}: `+m[2])}</b></div>`;}
+
+/* ================== события ================== */
+$('#langSw').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;LANG=b.dataset.l;try{localStorage.setItem('kr-lang',LANG);}catch(_){}applyUI();rebuild();if(!$('#vTeach').classList.contains('hidden')&&!$('#tPanel').classList.contains('hidden'))renderKey();});
+$('#themeSw').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;document.documentElement.dataset.theme=b.dataset.t;[...$('#themeSw').children].forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem('kr-theme',b.dataset.t);}catch(_){}});
+try{const t=localStorage.getItem('kr-theme');if(t){document.documentElement.dataset.theme=t;[...$('#themeSw').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));}}catch(_){}
+$('#bStart').addEventListener('click',startTest);
+$('#qOpts').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b||!S||S.done)return;S.ans[cur]=+b.dataset.j;save();renderQ();});
+$('#tGrid').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;cur=+b.dataset.g;renderQ();});
+$('#bPrev').addEventListener('click',()=>{if(cur>0){cur--;renderQ();}});
+$('#bNext').addEventListener('click',()=>{if(cur<NQ-1){cur++;renderQ();scrollTo(0,0);}else $('#bFinish').scrollIntoView({block:'center'});});
+$('#bFinish').addEventListener('click',()=>finish(false));
+$('#bSave').addEventListener('click',saveDocx);$('#bShare').addEventListener('click',shareDocx);$('#bCopy').addEventListener('click',copyText);
+$('#bTeacher').addEventListener('click',()=>{show('vTeach');});$('#bBack').addEventListener('click',()=>{if(S&&S.done)showResult();else if(S&&!S.done)openTest();else show('vStart');});
+$('#bNew').addEventListener('click',()=>{show('vTeach');$('#unlockBox').classList.remove('hidden');});
+$('#bLogin').addEventListener('click',()=>{if(normPass($('#tPass').value)===normPass(TEACHER_PASS)){$('#tLogin').classList.add('hidden');$('#tPanel').classList.remove('hidden');renderKey();if(S&&S.done)$('#unlockBox').classList.remove('hidden');}else{const m=$('#tPassMsg');m.textContent=L('Неверный пароль','Құпиясөз қате');m.classList.remove('hidden');}});
+$('#keyVar').addEventListener('click',e=>{const b=e.target.closest('[data-kv]');if(!b)return;kv=+b.dataset.kv;renderKey();});
+$('#bVerify').addEventListener('click',verify);
+$('#bKv').addEventListener('click',()=>{const n=+$('#kvIn').value.replace(/\D/g,'');if(n>0){kv=n;renderKey();}});
+$('#bUnlock').addEventListener('click',resetAttempt);
+$('#bUcode').addEventListener('click',()=>{const c=$('#uCode').value.replace(/\D/g,''),m=$('#uMsg');if(S&&S.id&&c.length===6&&c===unlockCode(S.id)){const keep={name:S.name,group:S.group};resetAttempt();$('#fName').value=keep.name;$('#fGroup').value=keep.group;$('#fVar').value='rnd';}else{m.className='status bad';m.textContent=L('Код неверный. Проверьте, что преподаватель получил правильный номер попытки.','Код қате. Оқытушы әрекет нөмірін дұрыс алғанын тексеріңіз.');}});
+$('#bGen').addEventListener('click',()=>{const id=$('#gId').value.replace(/\D/g,'');const box=$('#gRes');if(id.length!==6){box.innerHTML=`<div class="status bad">${L('Номер попытки — 6 цифр.','Әрекет нөмірі — 6 цифр.')}</div>`;return;}box.innerHTML=`<div class="status ok">${L('Код для попытки','Әрекет коды')} ${id}: <b style="font-size:1.5rem;letter-spacing:.15em">${unlockCode(id)}</b></div>`;});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)goAway();else comeBack();});
+addEventListener('pagehide',goAway);addEventListener('pageshow',comeBack);
+applyUI();
+if(S&&S.done)showResult();else if(S&&!S.done){if(Date.now()>=S.deadline){QS=buildVariant(S.v);finish(true);}else openTest();}else show('vStart');
+window.__kr={buildVariant,buildDocx,calc,get S(){return S;}};
+</script>
+</body>
+</html>
