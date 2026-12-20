@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Контрольная по физике</title>
+<meta name="claude:search" content="Семестровая контрольная работа по физике для 10 класса: 25 вариантов по 20 заданий с выбором ответа, таймер, встроенный калькулятор, учёт выходов из теста и отчёт Word. Есть кабинет преподавателя с ключами ответов и кодами пересдачи, русский и казахский языки.">
 <style>
 :root{--bg:#f3f6fb;--surface:#ffffff;--ink:#16213e;--muted:#5b6782;--line:#d5dcea;--accent:#2b4fc0;--accent-soft:#e6ecfb;--ok:#157a43;--ok-soft:#e1f4e8;--bad:#b42318;--bad-soft:#fde7e5;--warn:#9a6400;--warn-soft:#fff3d6;--sel:#2b4fc0;--sel-ink:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1f1f;--surface:#132b2b;--ink:#e6f4f1;--muted:#9fc0ba;--line:#2a4a48;--accent:#3cc5ad;--accent-soft:#183c38;--ok:#4ad98b;--ok-soft:#173a2a;--bad:#ff8a80;--bad-soft:#3d1f1d;--warn:#ffc65c;--warn-soft:#3a3018;--sel:#3cc5ad;--sel-ink:#06201c}}
 :root[data-theme="dark"]{--bg:#0c1f1f;--surface:#132b2b;--ink:#e6f4f1;--muted:#9fc0ba;--line:#2a4a48;--accent:#3cc5ad;--accent-soft:#183c38;--ok:#4ad98b;--ok-soft:#173a2a;--bad:#ff8a80;--bad-soft:#3d1f1d;--warn:#ffc65c;--warn-soft:#3a3018;--sel:#3cc5ad;--sel-ink:#06201c}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:860px;margin:0 auto;padding:16px 16px 60px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 96px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
 h1{font-size:1.45rem;line-height:1.25;margin:4px 0 6px}
 h2{font-size:1.15rem;margin:0 0 10px}
@@ -59,6 +60,16 @@ table.res td:nth-child(2){text-align:left}
 .tw{overflow-x:auto}
 .y{color:var(--ok);font-weight:800}.n{color:var(--bad);font-weight:800}
 ol.steps{padding-left:1.2em;line-height:1.7}
+.calcBtn{position:fixed;right:14px;bottom:14px;z-index:30;border-radius:999px;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.calc{position:fixed;right:14px;bottom:76px;z-index:31;width:min(340px,calc(100vw - 28px));background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.calc .cd{width:100%;font:inherit;font-size:1.15rem;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+.calc .cr{text-align:right;font-weight:800;font-size:1.35rem;min-height:1.8em;padding:6px 4px;word-break:break-all}
+.calc .ck{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.calc .ck button{font:inherit;font-weight:700;padding:9px 0;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.calc .ck button.op{background:var(--accent-soft);color:var(--accent)}
+.calc .ck button.eq{background:var(--accent);color:var(--sel-ink);border-color:var(--accent)}
+.calc .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.calc .ch button{font:inherit;border:0;background:none;color:var(--muted);font-size:1.3rem;cursor:pointer}
 .hidden{display:none!important}
 .small{font-size:.9rem}
 .foot{text-align:center;margin-top:18px}
@@ -108,6 +119,20 @@ ol.steps{padding-left:1.2em;line-height:1.7}
     <div class="status bad hidden" id="leaveWarn"></div>
     <div class="status warn hidden" id="finWarn"></div>
     <button class="btn wide ghost" id="bFinish" data-i="finish"></button>
+    <button class="btn calcBtn" id="bCalc">🧮 <span id="calcLbl"></span></button>
+    <div class="calc hidden" id="calc" role="dialog">
+      <div class="ch"><span id="calcTtl"></span><button id="calcX" aria-label="close">✕</button></div>
+      <input class="cd" id="cIn" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+      <div class="cr" id="cOut">0</div>
+      <div class="ck" id="cKeys">
+        <button data-c="C" class="op">C</button><button data-c="BS" class="op">⌫</button><button data-c="(" class="op">(</button><button data-c=")" class="op">)</button><button data-c="/" class="op">÷</button>
+        <button data-c="7">7</button><button data-c="8">8</button><button data-c="9">9</button><button data-c="√(" class="op">√</button><button data-c="*" class="op">×</button>
+        <button data-c="4">4</button><button data-c="5">5</button><button data-c="6">6</button><button data-c="^2" class="op">x²</button><button data-c="-" class="op">−</button>
+        <button data-c="1">1</button><button data-c="2">2</button><button data-c="3">3</button><button data-c="^" class="op">xʸ</button><button data-c="+" class="op">+</button>
+        <button data-c="0">0</button><button data-c=",">,</button><button data-c="E" class="op">·10ⁿ</button><button data-c="π" class="op">π</button><button data-c="=" class="eq">=</button>
+        <button data-c="sin(" class="op">sin</button><button data-c="cos(" class="op">cos</button><button data-c="ANS" class="op">Ans</button><button data-c="-" class="op" title="минус">(−)</button><button data-c="%" class="op">%</button>
+      </div>
+    </div>
   </section>
 
   <!-- результат -->
@@ -275,7 +300,7 @@ function buildVariant(v){const out=[];SLOTS.forEach((g,i)=>{R=mulberry(seedOf(v,
 
 /* ================== интерфейс ================== */
 const UI=()=>({eyebrow:L('Физика · 10 класс · 1 семестр','Физика · 10-сынып · 1-семестр'),title:L('Семестровая контрольная работа по физике','Физикадан семестрлік бақылау жұмысы'),
- intro:L(`20 заданий с выбором одного ответа: механика, молекулярная физика и термодинамика, электростатика и постоянный ток, ток в средах и магнитное поле. Время — ${DURATION_MIN} минут. Можно пользоваться калькулятором (на отдельном устройстве). Каждый выход из теста (закрыть страницу, свернуть браузер, переключиться на другое приложение) записывается в отчёт преподавателю; допустимо не больше ${MAX_LEAVES} выходов. `+'\n\n'+PEN_RULES(),`Бір жауапты таңдайтын 20 тапсырма: механика, молекулалық физика және термодинамика, электростатика және тұрақты ток, түрлі ортадағы ток және магнит өрісі. Уақыты — ${DURATION_MIN} минут. Калькуляторды (бөлек құрылғыда) пайдалануға болады. Тесттен әр шығу (бетті жабу, браузерді жию, басқа қосымшаға ауысу) оқытушыға есепке жазылады; ${MAX_LEAVES} шығудан артық болмауы керек. `+'\n\n'+PEN_RULES()),
+ intro:L(`20 заданий с выбором одного ответа: механика, молекулярная физика и термодинамика, электростатика и постоянный ток, ток в средах и магнитное поле. Время — ${DURATION_MIN} минут. На странице теста есть встроенный калькулятор (кнопка 🧮 внизу справа) — выходить из теста не нужно. Каждый выход из теста (закрыть страницу, свернуть браузер, переключиться на другое приложение) записывается в отчёт преподавателю; допустимо не больше ${MAX_LEAVES} выходов. `+'\n\n'+PEN_RULES(),`Бір жауапты таңдайтын 20 тапсырма: механика, молекулалық физика және термодинамика, электростатика және тұрақты ток, түрлі ортадағы ток және магнит өрісі. Уақыты — ${DURATION_MIN} минут. Тест бетінде кіріктірілген калькулятор бар (оң жақ төмендегі 🧮 батырмасы) — тесттен шығудың қажеті жоқ. Тесттен әр шығу (бетті жабу, браузерді жию, басқа қосымшаға ауысу) оқытушыға есепке жазылады; ${MAX_LEAVES} шығудан артық болмауы керек. `+'\n\n'+PEN_RULES()),
  lName:L('Фамилия и имя','Тегі және аты'),lGroup:L('Группа','Топ'),lVar:L('Вариант','Нұсқа'),start:L('Начать контрольную','Бақылау жұмысын бастау'),rulesH:L('Правила','Ережелер'),
  teacher:L('Для преподавателя','Оқытушыға арналған'),prev:L('← Назад','← Артқа'),next:L('Далее →','Келесі →'),finish:L('Завершить и получить результат','Аяқтау және нәтижені алу'),
  resEyebrow:L('Результат контрольной работы','Бақылау жұмысының нәтижесі'),score:L('Баллы','Балл'),grade:L('Оценка','Баға'),timeUsed:L('Время','Уақыт'),
@@ -285,7 +310,7 @@ const UI=()=>({eyebrow:L('Физика · 10 класс · 1 семестр','Ф
  verifyH:L('Проверка отчёта','Есепті тексеру'),verifyNote:L('Введите ФИО и группу из отчёта и скопируйте строку ответов — приложение пересчитает баллы и покажет контрольный код. Если код в отчёте другой, отчёт изменяли.','Есептегі аты-жөні мен тобын енгізіп, жауаптар жолын көшіріңіз — қосымша балдарды қайта есептеп, бақылау кодын көрсетеді. Есептегі код басқа болса, есеп өзгертілген.'),
  ansLine:L('Строка ответов из отчёта','Есептегі жауаптар жолы'),verify:L('Проверить','Тексеру'),unlock:L('Разрешить новую попытку на этом устройстве','Осы құрылғыда жаңа әрекетке рұқсат беру'),back:L('← На главную','← Басты бетке'),retryH:L('Повторная попытка','Қайта тапсыру'),retryNote:L('Если преподаватель разрешил пересдачу, отправьте ему номер этой попытки — он пришлёт одноразовый код. Номер попытки:','Оқытушы қайта тапсыруға рұқсат берсе, оған осы әрекеттің нөмірін жіберіңіз — ол бір реттік код жібереді. Әрекет нөмірі:'),uLabel:L('Одноразовый код от преподавателя','Оқытушыдан бір реттік код'),uBtn:L('Начать новую попытку','Жаңа әрекетті бастау'),genH:L('Одноразовый код для пересдачи','Қайта тапсыруға арналған бір реттік код'),genNote:L('Студент присылает номер попытки (6 цифр — на экране результата и в отчёте Word). Введите его — получите код. Код подходит только к этой попытке: после пересдачи номер попытки меняется, и старый код больше не работает.','Студент әрекет нөмірін жібереді (6 цифр — нәтиже экранында және Word есебінде). Оны енгізіңіз — код аласыз. Код тек осы әрекетке жарайды: қайта тапсырғаннан кейін әрекет нөмірі өзгереді, ескі код енді жұмыс істемейді.'),genLabel:L('Номер попытки студента','Студенттің әрекет нөмірі'),genBtn:L('Получить код','Кодты алу')});
 function rulesHTML(){return[L(`Введите фамилию, имя, группу и выберите вариант, который назвал преподаватель.`,`Тегіңізді, атыңызды, тобыңызды енгізіп, оқытушы айтқан нұсқаны таңдаңыз.`),L(`На работу даётся ${DURATION_MIN} минут; таймер вверху. По истечении времени работа завершится автоматически.`,`Жұмысқа ${DURATION_MIN} минут беріледі; таймер жоғарыда. Уақыт біткенде жұмыс автоматты түрде аяқталады.`),L('В каждом задании выберите один ответ. До завершения ответы можно менять; номера вверху — быстрый переход.','Әр тапсырмада бір жауапты таңдаңыз. Аяқтағанша жауаптарды өзгертуге болады; жоғарыдағы нөмірлер — жылдам өту.'),L('Не закрывайте страницу и не переключайтесь на другие приложения — выходы из теста фиксируются в отчёте.','Бетті жаппаңыз және басқа қосымшаларға ауыспаңыз — тесттен шығулар есепке жазылады.'),L('Пересдача: после одноразового кода от преподавателя выбирайте «Случайный вариант» — программа выдаст новый вариант со своими числами.','Қайта тапсыру: оқытушыдан бір реттік код алғаннан кейін «Кездейсоқ нұсқаны» таңдаңыз — бағдарлама жаңа нұсқа береді.'),L('После завершения сохраните отчёт Word и отправьте его преподавателю (WhatsApp, Telegram или почта).','Аяқтағаннан кейін Word есебін сақтап, оқытушыға жіберіңіз (WhatsApp, Telegram немесе пошта).')].map(x=>`<li>${x}</li>`).join('');}
-function applyUI(){const u=UI();document.querySelectorAll('[data-i]').forEach(e=>{if(u[e.dataset.i]!==undefined)e.textContent=u[e.dataset.i];});$('#rules').innerHTML=rulesHTML();document.documentElement.lang=LANG==='kz'?'kk':'ru';
+function applyUI(){const u=UI();document.querySelectorAll('[data-i]').forEach(e=>{if(u[e.dataset.i]!==undefined)e.textContent=u[e.dataset.i];});$('#rules').innerHTML=rulesHTML();calcUI();document.documentElement.lang=LANG==='kz'?'kk':'ru';
   [...$('#langSw').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));$('#fVar').querySelectorAll('option').forEach(o=>o.textContent=o.value==='rnd'?L('Случайный вариант (для пересдачи)','Кездейсоқ нұсқа (қайта тапсыру үшін)'):L('Вариант ','Нұсқа ')+o.value);$('#kvIn').placeholder=L('напр. 347','мыс. 347');}
 
 /* ================== состояние ================== */
@@ -396,6 +421,32 @@ function verify(){const name=$('#vName').value.trim().replace(/\s+/g,' '),group=
   if(!m){box.innerHTML=`<div class="status bad">${L('Строка должна начинаться с «В1:», «В2:» …','Жол «В1:», «В2:» … деп басталуы керек')}</div>`;return;}
   const v=+m[1],Q2=buildVariant(v);const picks=Array(NQ).fill(-1);m[2].split('|')[0].trim().split(' ').forEach(tok=>{const t=tok.match(/^(\d+)(.)$/);if(t){const i=+t[1]-1,c='АБВГ'.indexOf(t[2]);if(i>=0&&i<NQ)picks[i]=c;}});
   const n=picks.filter((p,i)=>p===Q2[i].ans).length,pct=Math.round(n/NQ*100);const lv=(m[2].match(/выходы:\s*(\d+)/)||[])[1],tm=(m[2].match(/время:\s*(\d+)/)||[])[1];let g2=GRADE(pct);g2=applyPen(g2,PEN(+(lv||0),tm===undefined?99:+tm));box.innerHTML=`<div class="status ok">${L('Правильных','Дұрыс')}: ${n}/${NQ} (${pct} %), ${L('оценка','баға')} ${gstr(g2)}<br>${L('Время выполнения','Орындау уақыты')}: <b>${tm===undefined?'—':tm+' '+L('мин','мин')}</b><br>${L('Выходов из теста','Тесттен шығулар')}: <b>${lv===undefined?'—':lv}</b><br>${L('Контрольный код должен быть','Бақылау коды мынадай болуы керек')}: <b>${codeFor(name,group,`В${v}: `+m[2])}</b></div>`;}
+
+
+/* ================== калькулятор ================== */
+// разбор выражения без eval: + − × ÷ ^ ( ) √ sin cos (градусы) π, 2E−5 = 2·10⁻⁵, запятая = точка
+let cAns=0;
+function calcEval(src){let s=String(src).replace(/\s+/g,'').replace(/,/g,'.').replace(/[×·]/g,'*').replace(/÷|:/g,'/').replace(/[−–]/g,'-');let i=0;
+  const peek=()=>s[i],eat=c=>{if(s.startsWith(c,i)){i+=c.length;return true;}return false;};
+  function num(){const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(E[+-]?\d+)?/i);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0]);}
+  function prim(){if(eat('('))return paren();if(eat('√'))return Math.sqrt(unary());if(eat('sin('))return Math.sin(paren()*Math.PI/180);if(eat('cos('))return Math.cos(paren()*Math.PI/180);if(eat('π'))return Math.PI;if(eat('Ans')||eat('ANS'))return cAns;return num();}
+  function paren(){const v=expr();eat(')');return v;}
+  function post(){let v=prim();for(;;){if(eat('%'))v/=100;else if(peek()==='('||peek()==='π'||peek()==='√'){v*=prim();}else break;}return v;}
+  function pow(){const b=post();if(eat('^'))return Math.pow(b,unary());return b;}
+  function unary(){if(eat('-'))return -unary();if(eat('+'))return unary();return pow();}
+  function term(){let v=unary();for(;;){if(eat('*'))v*=unary();else if(eat('/'))v/=unary();else break;}return v;}
+  function expr(){let v=term();for(;;){if(eat('+'))v+=term();else if(eat('-'))v-=term();else break;}return v;}
+  const v=expr();if(i<s.length||!isFinite(v))throw 0;return v;}
+function calcFmt(x){if(x===0)return'0';const a=Math.abs(x);if(a>=1e-4&&a<1e9)return neg(String(Number(x.toPrecision(10))).replace('.',','));let e=Math.floor(Math.log10(a)),m=Number((x/10**e).toPrecision(8));if(Math.abs(m)>=10){m/=10;e++;}return neg(String(m).replace('.',','))+'·10<sup>'+neg(String(e))+'</sup>';}
+function calcShow(final){const inp=$('#cIn'),o=$('#cOut');const t=inp.value.trim();if(!t){o.innerHTML='0';return;}try{const v=calcEval(t);o.innerHTML='= '+calcFmt(v);if(final){cAns=v;}}catch(_){o.innerHTML=final?`<span style="color:var(--bad)">${L('Ошибка в выражении','Өрнекте қате')}</span>`:'';}}
+function calcKey(c){const inp=$('#cIn');let v=inp.value;
+  if(c==='C')v='';else if(c==='BS')v=v.slice(0,-1);else if(c==='='){calcShow(true);return;}else if(c==='ANS')v+='Ans';else v+=c;inp.value=v;calcShow(false);}
+function calcUI(){$('#calcLbl').textContent=L('Калькулятор','Калькулятор');$('#calcTtl').textContent=L('Калькулятор (углы в градусах)','Калькулятор (бұрыштар градуспен)');$('#cIn').placeholder=L('напр. 1,6E-19*4E6*0,1','мыс. 1,6E-19*4E6*0,1');}
+$('#bCalc').addEventListener('click',()=>{const c=$('#calc');c.classList.toggle('hidden');if(!c.classList.contains('hidden')&&matchMedia('(pointer:fine)').matches)$('#cIn').focus({preventScroll:true});});
+$('#calcX').addEventListener('click',()=>$('#calc').classList.add('hidden'));
+$('#cKeys').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)calcKey(b.dataset.c);});
+$('#cIn').addEventListener('input',()=>calcShow(false));
+$('#cIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calcShow(true);}});
 
 /* ================== события ================== */
 $('#langSw').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;LANG=b.dataset.l;try{localStorage.setItem('kr-lang',LANG);}catch(_){}applyUI();rebuild();if(!$('#vTeach').classList.contains('hidden')&&!$('#tPanel').classList.contains('hidden'))renderKey();});
